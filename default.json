@@ -1,0 +1,26 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": [
+    "Shared Renovate policy for all of indieglo's and Origen-Story's repos.",
+    "Minor and patch updates: one grouped PR per week; merge when CI is green.",
+    "Major updates: listed on the Dependency Dashboard issue under Pending Approval; no PR until approved there.",
+    "New releases wait 14 days before being proposed.",
+    "GitHub Actions stay pinned to commit SHAs; Renovate updates the SHA and version comment together.",
+    "Repo-specific exceptions go in that repo's own renovate.json5, never here."
+  ],
+  "extends": ["config:recommended", "helpers:pinGitHubActionDigests"],
+  "dependencyDashboard": true,
+  "minimumReleaseAge": "14 days",
+  "schedule": ["before 6am on monday"],
+  "labels": ["dependencies"],
+  "packageRules": [
+    {
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "minor and patch updates"
+    },
+    {
+      "matchUpdateTypes": ["major"],
+      "dependencyDashboardApproval": true
+    }
+  ]
+}

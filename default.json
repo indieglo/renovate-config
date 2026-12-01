@@ -4,15 +4,21 @@
     "Shared Renovate policy for all of indieglo's and Origen-Story's repos.",
     "Minor and patch updates: one grouped PR per week; merge when CI is green.",
     "Major updates: listed on the Dependency Dashboard issue under Pending Approval; no PR until approved there.",
-    "New releases wait 14 days before being proposed.",
+    "New releases wait 7 days before being proposed.",
+    "Security fixes: proposed at once, outside the schedule, once the fixed release is 1 day old. Merge within the day only if the advisory reaches the repo; otherwise let it wait for the weekly group.",
+    "Advisories come from GitHub's Dependabot alerts where a repo has them on, and from osv.dev for every repo.",
     "GitHub Actions stay pinned to commit SHAs; Renovate updates the SHA and version comment together.",
     "Repo-specific exceptions go in that repo's own renovate.json5, never here."
   ],
   "extends": ["config:recommended", "helpers:pinGitHubActionDigests"],
   "dependencyDashboard": true,
-  "minimumReleaseAge": "14 days",
+  "minimumReleaseAge": "7 days",
   "schedule": ["before 6am on monday"],
   "labels": ["dependencies"],
+  "osvVulnerabilityAlerts": true,
+  "vulnerabilityAlerts": {
+    "minimumReleaseAge": "1 day"
+  },
   "packageRules": [
     {
       "matchUpdateTypes": ["minor", "patch"],
